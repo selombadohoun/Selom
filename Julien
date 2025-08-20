@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selom — Site Officiel</title>
+  <meta name="description" content="Portfolio, services et contact de Selom." />
+  <meta property="og:title" content="Selom — Site Officiel" />
+  <meta property="og:description" content="Portfolio, services et contact de Selom." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:," />
+
+  <style>
+    /* ====== Design system ====== */
+    :root{
+      --bg: #0f172a;        /* bleu nuit */
+      --text: #e5e7eb;      /* gris clair */
+      --muted: #94a3b8;     /* gris moyen */
+      --primary: #6366f1;   /* indigo */
+      --accent: #f43f5e;    /* rose */
+      --card: #111827;      /* gris très foncé */
+      --ring: #7c3aed;
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text); background: radial-gradient(1000px 600px at 10% -10%, #1e293b 0,#0b1220 50%, #060a12 100%), var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* ====== Navbar ====== */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(8px);
+      background: rgba(3,7,18,.55);
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+    .brand{font-weight:800; letter-spacing:.4px}
+    .brand .dot{color:var(--accent)}
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{padding:8px 10px; border-radius:10px; color:var(--muted)}
+    .menu a:hover{background:rgba(99,102,241,.12); color:#fff}
+    .hamburger{display:none; font-size:24px; line-height:0; padding:6px 10px; border-radius:10px; border:1px solid rgba(148,163,184,.2); background:transparent; color:var(--text)}
+
+    /* ====== Hero ====== */
+    .hero{padding:72px 0 46px; display:grid; gap:22px}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      background:linear-gradient(90deg, rgba(99,102,241,.22), rgba(244,63,94,.22));
+      padding:8px 12px; border:1px solid rgba(148,163,184,.2); border-radius:999px; color:#fff; font-weight:600
+    }
+    .title{font-size:clamp(28px, 4vw, 48px); line-height:1.15; margin:6px 0}
+    .subtitle{color:var(--muted); max-width:800px}
+
+    .cta{display:flex; gap:12px; margin-top:16px; flex-wrap:wrap}
+    .btn{
+      padding:12px 18px; border-radius:12px; font-weight:700; border:1px solid transparent; cursor:pointer
+    }
+    .btn-primary{background:linear-gradient(90deg, var(--primary), var(--ring)); color:#fff}
+    .btn-primary:hover{filter:saturate(120%) brightness(1.05)}
+    .btn-ghost{background:transparent; border-color:rgba(148,163,184,.25); color:#fff}
+    .btn-ghost:hover{background:rgba(148,163,184,.08)}
+
+    /* ====== Sections ====== */
+    section{padding:42px 0}
+    .section-title{font-size:22px; margin:0 0 18px; letter-spacing:.3px}
+    .grid{display:grid; gap:16px}
+    .cards{grid-template-columns:repeat(auto-fit, minmax(240px,1fr))}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+      border:1px solid rgba(148,163,184,.16);
+      border-radius:var(--radius); padding:18px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover{transform:translateY(-4px); border-color:rgba(99,102,241,.45)}
+    .card h3{margin:0 0 8px; font-size:18px}
+    .muted{color:var(--muted)}
+
+    /* ====== Portfolio ====== */
+    .proj{display:flex; gap:12px; align-items:center}
+    .thumb{
+      width:64px; height:64px; border-radius:12px; background:#0b1220; border:1px solid rgba(148,163,184,.15);
+      display:grid; place-items:center; font-weight:800; color:#a5b4fc;
+    }
+
+    /* ====== Footer ====== */
+    footer{padding:26px 0; border-top:1px solid rgba(148,163,184,.12); color:var(--muted); font-size:14px}
+
+    /* ====== Responsive ====== */
+    @media (max-width:840px){
+      .hamburger{display:block}
+      .menu{display:none}
+      .menu.open{display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px 0}
+      .nav-inner{flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Selom<span class="dot">.</span></div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <div class="menu" id="menu">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#services">Services</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <header id="accueil" class="hero container">
+    <span class="badge">🚀 Portfolio & Services — Selom</span>
+    <h1 class="title">Je conçois des pages soignées (affiches, programmes LaTeX, sites web) avec un rendu professionnel.</h1>
+    <p class="subtitle">
+      Besoin d’une affiche (convention, programme d’église), d’un mini site ou d’une page de contact rapide ? Je t’aide à passer de l’idée au PDF ou au web, propre et efficace.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contact">Me contacter</a>
+      <a class="btn btn-ghost" href="#projets">Voir mes projets</a>
+    </div>
+  </header>
+
+  <!-- ====== A PROPOS ====== -->
+  <section id="apropos" class="container">
+    <h2 class="section-title">À propos</h2>
+    <div class="grid cards">
+      <div class="card">
+        <h3>Qui je suis</h3>
+        <p class="muted">
+          <!-- Remplace par ta bio -->
+          Je suis Selom, passionné par la mise en page (Word/LaTeX) et le web. J’aime transformer des informations en visuels clairs et modernes.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Ce que j’utilise</h3>
+        <p class="muted">HTML, CSS, un peu de JavaScript, LaTeX (VerbTeX), et des outils mobiles comme Acode.</p>
+      </div>
+      <div class="card">
+        <h3>Ma promesse</h3>
+        <p class="muted">Donner un rendu propre, lisible et pro, même depuis un téléphone 👍.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services" class="container">
+    <h2 class="section-title">Services</h2>
+    <div class="grid cards">
+      <div class="card">
+        <h3>Affiches & Programmes</h3>
+        <p class="muted">Conception de visuels d’événements (église, conventions, programmes) en PDF.</p>
+      </div>
+      <div class="card">
+        <h3>Mini-sites web</h3>
+        <p class="muted">Sites simples, rapides, responsives — parfaits pour présenter un événement ou un profil.</p>
+      </div>
+      <div class="card">
+        <h3>Mise en page LaTeX</h3>
+        <p class="muted">Mises en page élégantes avec couleurs, encadrés, et belles polices.</p>
+      </div>
+      <div class="card">
+        <h3>Accompagnement</h3>
+        <p class="muted">Aide pas à pas (Word, VerbTeX, Acode) pour t’autonomiser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJETS ====== -->
+  <section id="projets" class="container">
+    <h2 class="section-title">Projets</h2>
+    <div class="grid" style="gap:14px">
+      <!-- Carte projet 1 -->
+      <div class="card proj">
+        <div class="thumb">P1</div>
+        <div>
+          <h3>Programme — Convention des Jeunes</h3>
+          <p class="muted">Document LaTeX avec bandeau dégradé, encadrés, et jours du programme.</p>
+        </div>
+      </div>
+      <!-- Carte projet 2 -->
+      <div class="card proj">
+        <div class="thumb">P2</div>
+        <div>
+          <h3>Mini-site vitrine</h3>
+          <p class="muted">Accueil + Services + Contact, responsive et léger.</p>
+        </div>
+      </div>
+      <!-- Carte projet 3 -->
+      <div class="card proj">
+        <div class="thumb">P3</div>
+        <div>
+          <h3>Affiche PDF — Événement</h3>
+          <p class="muted">Affiche prête à imprimer, couleurs cohérentes et typographies lisibles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="container">
+    <h2 class="section-title">Contact</h2>
+    <div class="grid cards">
+      <div class="card">
+        <h3>Écris-moi</h3>
+        <p class="muted">Je réponds rapidement.</p>
+        <p>
+          <!-- Remplace par tes vrais contacts -->
+          📧 <a href="mailto:selom@example.com">selom@example.com</a><br/>
+          📱 <a href="https://wa.me/22890000000" target="_blank" rel="noopener">WhatsApp +228 90 00 00 00</a>
+        </p>
+        <a class="btn btn-primary" href="mailto:selom@example.com?subject=Demande%20de%20service%20web">Envoyer un e-mail</a>
+      </div>
+      <div class="card">
+        <h3>Formulaire (local)</h3>
+        <p class="muted">Fonctionne sans serveur : ouvre l’appli mail.</p>
+        <form action="mailto:selom@example.com" method="post" enctype="text/plain">
+          <input required name="Nom" placeholder="Votre nom" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:#0b1220;color:#fff;margin:6px 0;">
+          <input required type="email" name="Email" placeholder="Email" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:#0b1220;color:#fff;margin:6px 0;">
+          <textarea required name="Message" rows="4" placeholder="Votre message" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:#0b1220;color:#fff;margin:6px 0;"></textarea>
+          <button class="btn btn-ghost" type="submit">Envoyer</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Selom — Tous droits réservés.</div>
+  </footer>
+
+  <script>
+    // Burger menu
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+    hamburger?.addEventListener('click', ()=> menu.classList.toggle('open'));
+
+    // Année automatique
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
